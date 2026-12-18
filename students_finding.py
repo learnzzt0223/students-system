@@ -8,6 +8,8 @@
 #  删除前判断信息是否存在
 # 6.退出当前程序
 import json
+import csv
+
 
 info=[]
 def save():
@@ -23,6 +25,7 @@ def load():
             info=json.load(f)
     except FileNotFoundError:
         info=[]
+
 
 def add_():    #添加成员
     new_id=input("请输入该成员的学号:")
@@ -81,6 +84,14 @@ def find_all():
                   f"名字为{student['name']}"   
                   f"手机号码为{student['tel']}")
 
+def export_csv():
+    '''导出csv'''
+    with open("student.csv",'w',newline='',encoding='utf-8-sig')as f:
+        writer =csv.DictWriter(f,fieldnames=["id","name","tel"])
+        writer.writeheader()
+        writer.writerows(info)
+
+
 
 
 load()
@@ -94,11 +105,12 @@ def info_print():
     print("4.展示所有学员信息")
     print("5.删除学员信息")
     print("6.退出程序")
+    print("7.导出csv文件")
     print("="*20)
     #退出程序要进行二次确认
 while True:
     info_print()
-    user_num=int(input("请输入你的执行序号（1~6)："))
+    user_num=int(input("请输入你的执行序号（1~7)："))
     if user_num==1:
     #添加学员信息
         print("您选择了添加“添加学员信息”")
@@ -139,5 +151,13 @@ while True:
         else:
             print("已退出程序")
             break
+    elif user_num==7:
+        print("您选择了‘导出csv数据’")
+        print(f'以下为导出的出据{info}')
+        if info:
+            export_csv()
+            print("导出中，请留意文件")
+        else:
+            print("当前学生信息库中暂无数据")
     else:
         print("请重新输入正确的执行序号（1~6）")
